@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>免費詢價表單｜OpenHours AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+--night:#0a1128; --night2:#101a3a; --ink:#131a2e; --muted:#5b657f;
+--paper:#f7f8fc; --line:#dfe3ef; --amber:#ffb454; --amber2:#ff8a3d;
+--mint:#2fd68f; --teal:#39c6c0; --red:#e5484d;
+--bottom: max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+html{scroll-behavior:smooth}
+body{
+margin:0; color:#eef1ff; font-family:"Noto Sans TC",system-ui,sans-serif;
+font-size:17px; line-height:1.65;
+background:
+radial-gradient(1.5px 1.5px at 12% 8%, #ffffffcc 50%, transparent 51%),
+radial-gradient(1px 1px at 28% 18%, #ffffff99 50%, transparent 51%),
+radial-gradient(1.5px 1.5px at 64% 6%, #ffffffb3 50%, transparent 51%),
+radial-gradient(1px 1px at 82% 22%, #ffffff80 50%, transparent 51%),
+radial-gradient(1px 1px at 45% 12%, #ffffff8c 50%, transparent 51%),
+radial-gradient(1.5px 1.5px at 93% 10%, #ffffffa6 50%, transparent 51%),
+radial-gradient(900px 520px at 85% -10%, #1d2f66 0%, transparent 60%),
+radial-gradient(700px 500px at -10% 30%, #14265c 0%, transparent 55%),
+linear-gradient(180deg,#0a1128 0%,#0c1531 55%,#0a1128 100%);
+background-attachment:fixed;
+padding-bottom:calc(28px + var(--bottom));
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+/* ---------- hero ---------- */
+header{padding:34px 0 8px;position:relative}
+.moon{position:absolute;top:26px;right:6px;width:52px;height:52px;border-radius:50%;
+box-shadow:14px 6px 0 0 #ffe3ae;transform:rotate(-24deg);opacity:.95;pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em;font-size:15px;color:#cdd7ff}
+.brand-dot{width:11px;height:11px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px #2fd68f2b;animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px #2fd68f2b}50%{box-shadow:0 0 0 8px #2fd68f14}}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(38px,8.5vw,64px);
+line-height:1.18;margin:18px 0 12px;letter-spacing:.01em}
+.warm{color:var(--amber)}
+.lede{font-size:clamp(17px,4.4vw,20px);color:#c3cdef;max-width:34em;margin:0 0 6px}
+.lede b{color:#fff}
+.hero-grid{display:grid;gap:26px;margin-top:22px}
+@media(min-width:920px){
+.hero-grid{grid-template-columns:1.05fr 0.95fr;align-items:start}
+.sticky{position:sticky;top:22px}
+}
+/* phone demo */
+.demo{position:relative;max-width:430px;margin:0 auto;width:100%}
+.phone{background:#0e1838;border:1px solid #2a3a73;border-radius:30px;padding:16px 16px 18px;
+box-shadow:0 30px 60px #00000066, inset 0 1px 0 #ffffff1f}
+.phone-top{display:flex;justify-content:space-between;align-items:center;color:#93a3d4;font-size:13px;font-weight:700;padding:2px 4px 12px}
+.clock{font-variant-numeric:tabular-nums;color:#fff;font-size:15px}
+.shoprow{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid #22315f}
+.avatar{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:22px;
+background:linear-gradient(145deg,var(--amber),var(--amber2));color:#3a1e00;font-weight:900}
+.shop-name{font-weight:900;line-height:1.3}
+.shop-status{font-size:13.5px;color:#9fb0de;line-height:1.35}
+.status-on{color:var(--mint);font-weight:700}
+.chat{min-height:252px;display:flex;flex-direction:column;gap:10px;padding:16px 2px 4px}
+.msg{max-width:84%;padding:10px 14px;border-radius:18px;font-size:15.5px;line-height:1.55;
+opacity:0;transform:translateY(8px);transition:opacity 0.45s,transform 0.45s}
+.msg.show{opacity:1;transform:none}
+.msg.cust{align-self:flex-start;background:#1c2a57;color:#e6ebff;border-bottom-left-radius:6px}
+.msg.ai{align-self:flex-end;background:linear-gradient(145deg,#17b978,#0e9d8a);color:#fff;border-bottom-right-radius:6px;font-weight:500}
+.msg-who{display:block;font-size:11.5px;font-weight:900;letter-spacing:.06em;opacity:.75;margin-bottom:2px}
+.typing{align-self:flex-end;display:none;gap:5px;padding:12px 16px;background:#123c35;border-radius:18px;border-bottom-right-radius:6px}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:#7de8c3;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.ticket{position:absolute;right:-6px;bottom:-18px;background:#fff8ec;color:#4a2c00;border-radius:14px;
+padding:10px 16px 10px 14px;font-weight:900;font-size:15px;line-height:1.4;transform:rotate(-3deg);
+box-shadow:0 16px 34px #00000059;border:1.5px dashed #e8b26a;opacity:0;transition:opacity 0.5s,transform 0.5s}
+.ticket.show{opacity:1;transform:rotate(-3deg) translateY(-4px)}
+.ticket small{display:block;font-weight:700;color:#96660f;font-size:12.5px}
+.demo-cap{text-align:center;color:#93a3d4;font-size:14px;margin:30px 0 0}
+.demo-cap b{color:var(--amber)}
+/* pricing */
+.prices{display:grid;gap:12px;margin-top:26px}
+@media(min-width:560px){.prices{grid-template-columns:1fr 1fr}}
+.price{background:#111d42cc;border:1.5px solid #2a3a73;border-radius:20px;padding:18px 20px;transition:border-color 0.3s,background 0.3s,transform 0.3s}
+.price.hot{border-color:var(--amber);background:#1a2450;transform:translateY(-3px)}
+.price-tag{font-size:13px;font-weight:900;letter-spacing:.08em;color:var(--teal)}
+.price-amt{font-size:30px;font-weight:900;line-height:1.25;margin:4px 0 2px}
+.price-amt small{font-size:15px;color:#aebbe6;font-weight:700}
+.price p{margin:0;color:#b9c5ec;font-size:15px}
+.trial{grid-column:1/-1;display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#ffb454,#ff8a3d);
+color:#3a1e00;border-radius:20px;padding:16px 20px;font-weight:900;font-size:17.5px;line-height:1.45}
+.trial-big{white-space:nowrap;font-size:30px;line-height:1;flex:none}
+.trial small{display:block;font-weight:700;font-size:14px;color:#6b4200}
+/* ---------- form ---------- */
+.form-card{background:var(--paper);color:var(--ink);border-radius:28px;margin-top:34px;
+padding:28px 20px 30px;box-shadow:0 34px 70px #00000073}
+@media(min-width:720px){.form-card{padding:38px 40px 40px}}
+.form-card h2{font-family:"Noto Serif TC",serif;font-size:clamp(26px,6vw,34px);margin:0 0 6px;line-height:1.3}
+.form-sub{color:var(--muted);margin:0 0 8px;font-size:16px}
+.form-sub b{color:var(--ink)}
+fieldset{border:0;margin:0;padding:26px 0 2px}
+legend{font-weight:900;font-size:19px;padding:0;display:flex;align-items:center;gap:10px}
+.legend-no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;flex:none;
+background:var(--ink);color:var(--amber);font-size:15px}
+.hint{color:var(--muted);font-size:14.5px;margin:6px 0 0 40px}
+label.f{display:block;font-weight:700;margin:18px 0 7px;font-size:16.5px}
+.f-req{color:var(--red);font-weight:900}
+.f-opt{color:var(--muted);font-weight:500;font-size:14px}
+input[type=text],input[type=url],textarea{
+width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;
+border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:54px;
+-webkit-appearance:none;appearance:none}
+textarea{min-height:104px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus{outline:3px solid #ffb45466;border-color:var(--amber2)}
+input.err{border-color:var(--red);outline:3px solid #e5484d33}
+.err-msg{display:none;color:var(--red);font-weight:700;font-size:14.5px;margin-top:6px}
+.err-msg.show{display:block}
+/* selectable cards / chips */
+.cards{display:grid;gap:11px;margin-top:16px}
+@media(min-width:560px){.cards{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+.pick{position:relative;display:block;cursor:pointer}
+.pick input{position:absolute;opacity:1;inset:0;width:100%;height:100%;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent;border:0;outline:none}
+.pick-box{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);
+border-radius:16px;padding:15px 16px;min-height:56px;transition:border-color 0.2s,background 0.2s,box-shadow 0.2s}
+.pick-ic{font-size:24px;line-height:1.2;flex:none}
+.pick-t{font-weight:900;font-size:17px;line-height:1.35}
+.pick-d{display:block;font-weight:500;color:var(--muted);font-size:14px;line-height:1.5;margin-top:2px}
+.pick input:checked + .pick-box{border-color:var(--amber2);background:#fff6ea;box-shadow:0 0 0 3px #ffb45440}
+.pick input:focus-visible + .pick-box{outline:3px solid #39c6c088;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:1;inset:0;width:100%;height:100%;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent;border:0;outline:none}
+.chip span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);
+border-radius:999px;padding:12px 18px;font-weight:700;font-size:16px;min-height:50px;transition:all 0.2s}
+.chip input:checked + span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip input:checked + span::before{content:"✓";color:var(--mint);font-weight:900}
+.chip input:focus-visible + span{outline:3px solid #39c6c088;outline-offset:2px}
+.trial-check{margin-top:24px}
+.trial-check-box{align-items:center;background:#fff6ea;border-color:#f0cd96}
+.trial-check input:checked + .pick-box{background:#ffedd2;border-color:var(--amber2)}
+/* feature groups */
+.feat-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.feat-count{font-size:14px;font-weight:900;color:#b45a00;background:#fff0dc;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.feat-group{margin-top:20px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 16px 18px}
+.feat-group h4{margin:0;font-size:16.5px;font-weight:900;display:flex;align-items:center;gap:8px}
+.feat-group .chips{margin-top:12px}
+.feat-group .chip span{background:#f7f8fc;font-size:15.5px;padding:10px 15px;min-height:46px}
+.feat-group .chip input:checked + span{background:var(--ink)}
+.feat-price{font-size:12.5px;font-weight:900;color:#b45a00;background:#fff0dc;border-radius:999px;padding:2px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip input:checked + span .feat-price{background:var(--amber);color:#3a1e00}
+.estimate{position:sticky;top:10px;z-index:5;margin-top:16px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 14px 30px #131a2e40}
+.estimate-main{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;font-weight:700;font-size:15.5px}
+.estimate-main b{color:var(--amber);font-size:21px;font-variant-numeric:tabular-nums}
+.estimate-note{font-size:13px;color:#b9c5ec;margin-top:3px;line-height:1.55}
+.other-feature{margin-top:20px}
+/* detailed feature cards */
+.feat-group .chips{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.feat-group .chips{grid-template-columns:1fr 1fr}}
+.feat-group .chip{display:block}
+.feat-group .chip > span{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-radius:14px;padding:13px 15px;height:100%}
+.feat-group .chip span .feat-top,.feat-group .chip span .feat-desc{background:none;border:0;padding:0;min-height:0;border-radius:0}
+.feat-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-weight:900;font-size:16px;line-height:1.4}
+.feat-desc{font-size:13.5px;font-weight:500;color:var(--muted);line-height:1.55}
+.chip input:checked + span .feat-desc{color:#c3cdef}
+.api-badge{font-size:11.5px;font-weight:900;color:#0b5f58;background:#d9f2ee;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.chip input:checked + span .api-badge{background:var(--teal);color:#04302c}
+.api-box{margin-top:20px;background:#eefaf8;border:1.5px solid #bfe6e0;border-radius:18px;padding:18px 20px}
+.api-box h4{margin:0 0 8px;font-size:17px;font-weight:900;color:#0b5f58}
+.api-box ul{margin:0;padding-left:20px;color:#33415c;font-size:14.5px;line-height:1.75}
+.api-box li{margin:4px 0}
+.api-box b{color:var(--ink)}
+/* pricing plans: monthly vs buyout */
+.compare{display:grid;gap:11px;margin-top:16px}
+@media(min-width:560px){.compare{grid-template-columns:1fr 1fr}}
+.compare-box{border-radius:18px;padding:16px 18px;border:1.5px solid var(--line);background:#fff}
+.compare-box.monthly{background:#fff6ea;border-color:#f0cd96}
+.compare-box.buyout{background:#eefaf8;border-color:#bfe6e0}
+.compare-box h4{margin:0 0 6px;font-size:17px;font-weight:900}
+.compare-box p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65}
+.compare-box p b{color:var(--ink)}
+/* hosting & domain terms */
+.host-box{margin-top:16px;background:#fff;border:1.5px solid #f0cd96;border-radius:18px;padding:18px 20px 8px}
+.host-box h4{margin:0 0 4px;font-size:17.5px;font-weight:900}
+.host-box .host-sub{margin:0 0 8px;color:var(--muted);font-size:14.5px;line-height:1.65}
+.host-row{display:grid;gap:2px 18px;padding:13px 0;border-top:1px solid var(--line)}
+@media(min-width:640px){.host-row{grid-template-columns:190px 1fr}}
+.host-row dt{font-weight:900;font-size:16px;line-height:1.5}
+.host-row dt small{display:block;font-size:13px;font-weight:900;color:#b45a00;font-variant-numeric:tabular-nums}
+.host-row dd{margin:0;color:#33415c;font-size:15px;line-height:1.7}
+.host-row dd b{color:var(--ink)}
+.host-stop{color:var(--red);font-weight:900}
+.plan-head{margin:24px 0 0;font-size:17.5px;font-weight:900;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plan-head small{font-size:13.5px;font-weight:700;color:#b45a00}
+.plan-head.buyout-head small{color:#0b7a72}
+.plans{display:grid;gap:11px;margin-top:12px}
+@media(min-width:720px){.plans{grid-template-columns:repeat(3,1fr)}.plans .wide{grid-column:1/-1}}
+.plan-box{flex-direction:column;gap:5px;height:100%;position:relative}
+.plan-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan-name{font-weight:900;font-size:17.5px;line-height:1.35}
+.plan-badge{font-size:12px;font-weight:900;border-radius:999px;padding:2px 9px;background:#fff0dc;color:#b45a00;white-space:nowrap}
+.plan-box.buyout .plan-badge{background:#d9f2ee;color:#0b7a72}
+.plan-amt{font-size:27px;font-weight:900;line-height:1.25;font-variant-numeric:tabular-nums}
+.plan-amt small{font-size:14.5px;color:var(--muted);font-weight:700}
+.plan-list{display:block;color:var(--muted);font-size:14px;line-height:1.7;font-weight:500}
+.plan-check{margin-top:auto;padding-top:8px;font-weight:900;font-size:14px;color:#b45a00;opacity:0;transition:opacity 0.2s}
+.plan-box.buyout .plan-check{color:#0b7a72}
+.plan input:checked + .plan-box{border-color:var(--amber2);background:#fff6ea;box-shadow:0 0 0 3px #ffb45440}
+.plan input:checked + .plan-box.buyout{border-color:var(--teal);background:#eefaf8;box-shadow:0 0 0 3px #39c6c040}
+.plan input:checked + .plan-box .plan-check{opacity:1}
+.plan-note{color:var(--muted);font-size:14.5px;margin:14px 0 0;line-height:1.65}
+.plan-note b{color:var(--ink)}
+.plan-estimate{margin-top:16px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 18px}
+.plan-estimate .estimate-main b{color:var(--amber)}
+/* submit + result */
+.submit{width:100%;margin-top:30px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:20px;
+color:#3a1e00;background:linear-gradient(120deg,var(--amber),var(--amber2));
+border-radius:18px;padding:19px 20px;min-height:64px;box-shadow:0 14px 30px #ff8a3d40;transition:transform 0.15s}
+.submit:active{transform:scale(.985)}
+.submit:disabled{opacity:.65;cursor:wait;transform:none}
+.copy-link{display:inline-block;margin-top:14px;background:none;border:0;padding:6px 2px;font:inherit;font-size:14.5px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.result .summary{margin-top:4px}
+.submit-note{text-align:center;color:var(--muted);font-size:14.5px;margin:12px 0 0}
+.result{display:none;margin-top:30px}
+.result.show{display:block;animation:rise 0.5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.result h3{font-family:"Noto Serif TC",serif;font-size:24px;margin:0 0 4px}
+.result-steps{color:var(--muted);margin:0 0 16px;font-size:15.5px}
+.result-steps b{color:var(--ink)}
+.summary{background:#0e1838;color:#e9eeff;border-radius:18px;padding:20px;
+font-size:16px;line-height:1.75;white-space:pre-wrap;word-break:break-word;
+border:1px solid #2a3a73;max-height:420px;overflow:auto}
+.result-btns{display:grid;gap:11px;margin-top:16px}
+@media(min-width:560px){.result-btns{grid-template-columns:1.2fr 1fr}}
+.copy-btn,.threads-btn{font:inherit;font-weight:900;font-size:17.5px;border-radius:16px;
+padding:16px 18px;min-height:58px;cursor:pointer;text-align:center;text-decoration:none;
+display:flex;align-items:center;justify-content:center;gap:8px}
+.copy-btn{border:0;background:var(--mint);color:#04301d}
+.copy-btn.done{background:#0e9d8a;color:#fff}
+.threads-btn{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+footer{text-align:center;color:#7e8fc4;font-size:14px;padding:34px 18px 6px;line-height:1.8}
+footer b{color:#cdd7ff}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+html{scroll-behavior:auto}
+.msg{opacity:1;transform:none}.ticket{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="moon" aria-hidden="true"></div>
+<div class="brand"><span class="brand-dot" aria-hidden="true"></span>OpenHours AI · 免費詢價</div>
+<h1>你睡覺時，<br><span class="warm">店還開著</span></h1>
+<p class="lede">半夜兩點客人問價、想訂位、想下單——<b>AI 替你秒回、替你接單</b>，你早上起來看訂單就好。網站、APP、小工具、AI 客服，都可以先免費問。</p>
+
+<div class="hero-grid">
+<div class="sticky">
+<div class="prices" aria-label="價格參考">
+<div class="price" id="price-ai">
+<div class="price-tag">AI 客服接單</div>
+<div class="price-amt">NT$1,990–3,990<small> ／月</small></div>
+<p>24 小時自動回覆、接單、答常見問題。請真人客服的零頭都不到。（AI API 用量另計，一般小店每月約 NT$0–600，見下方說明）</p>
+</div>
+<div class="price" id="price-combo">
+<div class="price-tag">網站 ＋ AI 客服 ＋ 內容</div>
+<div class="price-amt">NT$5,990–9,990<small> ／月</small></div>
+<p>官網、客服、貼文內容一次搞定，你只負責做生意。</p>
+</div>
+<div class="trial">
+<span class="trial-big">14 天</span>
+<span>免費試用，先跑再說<small>不用先相信我，裝上去跑兩週，半夜有沒有接單，數字自己說話。沒效果就拆掉，零風險。</small></span>
+</div>
+</div>
+<p class="lede" style="margin-top:20px;font-size:15.5px">網站、APP、小工具依需求報價——填完下面表單，<b>晚點給你準確數字</b>，不亂喊價。</p>
+</div>
+
+<div class="demo" aria-label="半夜 AI 接單示範">
+<div class="phone">
+<div class="phone-top"><span>客人訊息</span><span class="clock">凌晨 2:14</span></div>
+<div class="shoprow">
+<div class="avatar" aria-hidden="true">店</div>
+<div>
+<div class="shop-name">你的店</div>
+<div class="shop-status">老闆已睡 😴 · <span class="status-on">AI 客服在線中</span></div>
+</div>
+</div>
+<div class="chat" id="chat">
+<div class="msg cust"><span class="msg-who">客人</span>請問明天還有位子嗎？想訂 4 個人晚上 7 點 🙏</div>
+<div class="typing" id="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="msg ai"><span class="msg-who">AI 客服 · 2 秒回覆</span>有的！明天晚上 7 點 4 位已幫您保留，請問貴姓？需要先看菜單嗎？</div>
+<div class="msg cust"><span class="msg-who">客人</span>姓陳，菜單傳我，謝謝！</div>
+<div class="msg ai"><span class="msg-who">AI 客服</span>陳先生您好，訂位完成 ✅ 菜單在這裡，明天見！</div>
+</div>
+</div>
+<div class="ticket" id="ticket">🧾 新訂單已接<small>凌晨 2:14 · 你還在睡</small></div>
+<p class="demo-cap">這不是廣告詞，這就是 <b>AI 客服半夜在做的事</b>。</p>
+</div>
+</div>
+</header>
+
+<main class="form-card">
+<h2>填 2 分鐘，晚點給你報價</h2>
+<p class="form-sub">不用懂技術，<b>點選項就好</b>。填完按送出，需求會直接寄到我信箱——不用複製、不用再貼回來，我看完就回你方案和價格。</p>
+
+<form id="form" novalidate>
+<fieldset>
+<legend><span class="legend-no">1</span>你是誰</legend>
+<label class="f" for="name">稱呼／店名 <span class="f-req">＊必填</span></label>
+<input type="text" id="name" autocomplete="name" placeholder="例：陳老闆／阿明咖啡">
+<div class="err-msg" id="err-name">請填稱呼或店名，我才知道怎麼稱呼你。</div>
+
+<label class="f" for="contact">聯絡方式 <span class="f-req">＊必填</span></label>
+<input type="text" id="contact" placeholder="Threads 帳號／LINE ID／Email，留一個就好">
+<div class="err-msg" id="err-contact">請留一個聯絡方式，不然報價傳不到你手上。</div>
+
+<label class="f" for="audience">這個東西是給誰用的？ <span class="f-opt">（選填）</span></label>
+<input type="text" id="audience" placeholder="例：給客人訂位用／給店員看訂單／我自己管理用">
+</fieldset>
+
+<fieldset>
+<legend><span class="legend-no">2</span>想做什麼</legend>
+<p class="hint">選一個最接近的，不確定也沒關係，備註寫給我看。</p>
+<div class="cards" id="types">
+<label class="pick"><input type="radio" name="type" value="AI 客服接單">
+<span class="pick-box"><span class="pick-ic">🤖</span><span><span class="pick-t">AI 客服接單</span><span class="pick-d">半夜自動回覆、接單、答問題，NT$1,990／月起</span></span></span></label>
+<label class="pick"><input type="radio" name="type" value="網站">
+<span class="pick-box"><span class="pick-ic">🌐</span><span><span class="pick-t">網站</span><span class="pick-d">店家官網、菜單、訂位頁、作品集</span></span></span></label>
+<label class="pick"><input type="radio" name="type" value="APP">
+<span class="pick-box"><span class="pick-ic">📱</span><span><span class="pick-t">APP</span><span class="pick-d">手機應用，給客人或員工用</span></span></span></label>
+<label class="pick"><input type="radio" name="type" value="小工具／自動化">
+<span class="pick-box"><span class="pick-ic">🛠️</span><span><span class="pick-t">小工具／自動化</span><span class="pick-d">把每天重複的苦力活交給程式</span></span></span></label>
+<label class="pick wide"><input type="radio" name="type" value="網站＋AI 客服＋內容（全套）">
+<span class="pick-box"><span class="pick-ic">🏪</span><span><span class="pick-t">網站＋AI 客服＋內容（全套）</span><span class="pick-d">一次搞定，包月 NT$5,990–9,990／月，你只負責做生意</span></span></span></label>
+</div>
+<div class="err-msg" id="err-type">請選一個想做的項目。</div>
+
+<div class="feat-head"><label class="f" style="margin-bottom:0">需要哪些功能？ <span class="f-opt">（可複選，每項有說明與加購參考價，勾了即時算總價；標「需 API」的費用說明在下方）</span></label><span class="feat-count" id="featCount">已選 0 項</span></div>
+<div class="estimate" aria-live="polite">
+<div class="estimate-main"><span>預估總價（方案＋加購功能）</span><span id="estimateText">選方案或勾功能，這裡即時幫你算</span></div>
+<div class="estimate-note">參考價：方案價＋額外勾選功能的加購價；已包含在方案內的功能，確認需求時會扣掉、不重複收費。包月方案可先 14 天免費試用；需 API 的功能，用量費由服務商另計（我們不加價，說明見下方）。最終報價以需求確認為準。</div>
+</div>
+<div class="feat-group"><h4>🧾 接單與銷售</h4><div class="chips">
+<label class="chip"><input type="checkbox" value="線上接單" data-price="2990" data-cycle="once"><span><span class="feat-top">線上接單<small class="feat-price">+NT$2,990 起</small></span><span class="feat-desc">客人直接在網站下單，訂單即時進後台，不用再私訊來回確認。</span></span></label>
+<label class="chip"><input type="checkbox" value="預約訂位" data-price="1990" data-cycle="once"><span><span class="feat-top">預約訂位<small class="feat-price">+NT$1,990 起</small></span><span class="feat-desc">客人自己選日期時間訂位，系統自動確認、避免撞期，半夜也能訂。</span></span></label>
+<label class="chip"><input type="checkbox" value="線上付款" data-price="2990" data-cycle="once"><span><span class="feat-top">線上付款<small class="feat-price">+NT$2,990 起</small><small class="api-badge">需 API</small></span><span class="feat-desc">串接信用卡、LINE Pay 等金流，客人下單直接付清，減少跑單。</span></span></label>
+<label class="chip"><input type="checkbox" value="購物車" data-price="3990" data-cycle="once"><span><span class="feat-top">購物車<small class="feat-price">+NT$3,990 起</small></span><span class="feat-desc">多件商品一起結帳，自動算總額與運費，適合賣多樣商品的店。</span></span></label>
+<label class="chip"><input type="checkbox" value="商品管理" data-price="1990" data-cycle="once"><span><span class="feat-top">商品管理<small class="feat-price">+NT$1,990 起</small></span><span class="feat-desc">後台自己上架、改價格、上下架，不用每次找人改。</span></span></label>
+<label class="chip"><input type="checkbox" value="訂單通知（LINE／簡訊）" data-price="290" data-cycle="month"><span><span class="feat-top">訂單通知（LINE／簡訊）<small class="feat-price">+NT$290／月</small><small class="api-badge">需 API</small></span><span class="feat-desc">有新訂單立刻用 LINE／簡訊／Email 通知你，不漏單、不漏看。</span></span></label>
+<label class="chip"><input type="checkbox" value="優惠券" data-price="1490" data-cycle="once"><span><span class="feat-top">優惠券<small class="feat-price">+NT$1,490 起</small></span><span class="feat-desc">發折扣碼、滿額折抵，做活動刺激客人下單。</span></span></label>
+<label class="chip"><input type="checkbox" value="點數" data-price="1990" data-cycle="once"><span><span class="feat-top">點數<small class="feat-price">+NT$1,990 起</small></span><span class="feat-desc">消費累點、兌換折抵，把客人綁回來回購。</span></span></label>
+<label class="chip"><input type="checkbox" value="庫存管理" data-price="4990" data-cycle="once"><span><span class="feat-top">庫存管理<small class="feat-price">+NT$4,990 起</small></span><span class="feat-desc">庫存數量自動增減，快沒貨提前提醒，避免超賣。</span></span></label>
+<label class="chip"><input type="checkbox" value="物流串接" data-price="4990" data-cycle="once"><span><span class="feat-top">物流串接<small class="feat-price">+NT$4,990 起</small><small class="api-badge">需 API</small></span><span class="feat-desc">串宅配／超商取貨，自動產生寄件單，客人可查配送狀態。</span></span></label>
+<label class="chip"><input type="checkbox" value="電子發票" data-price="2990" data-cycle="once"><span><span class="feat-top">電子發票<small class="feat-price">+NT$2,990 起</small><small class="api-badge">需 API</small></span><span class="feat-desc">電子發票自動開立寄送，報稅對帳不用手開。</span></span></label>
+</div></div>
+<div class="feat-group"><h4>🤖 客服與溝通</h4><div class="chips">
+<label class="chip"><input type="checkbox" value="AI 客服自動回覆" data-price="1990" data-cycle="month"><span><span class="feat-top">AI 客服自動回覆<small class="feat-price">+NT$1,990／月</small><small class="api-badge">需 API</small></span><span class="feat-desc">24 小時秒回常見問題、接單訂位，半夜不漏客人，你睡覺它上班。</span></span></label>
+<label class="chip"><input type="checkbox" value="線上聊天（AI 輔助）" data-price="590" data-cycle="month"><span><span class="feat-top">線上聊天（AI 輔助）<small class="feat-price">+NT$590／月</small><small class="api-badge">需 API</small></span><span class="feat-desc">網站即時聊天視窗，AI 先回常見問題，真人隨時可接手。</span></span></label>
+<label class="chip"><input type="checkbox" value="客服工單" data-price="1990" data-cycle="once"><span><span class="feat-top">客服工單<small class="feat-price">+NT$1,990 起</small></span><span class="feat-desc">客人問題自動編號追蹤，不漏回、不重複回。</span></span></label>
+<label class="chip"><input type="checkbox" value="推播通知" data-price="590" data-cycle="month"><span><span class="feat-top">推播通知<small class="feat-price">+NT$590／月</small><small class="api-badge">需 API</small></span><span class="feat-desc">主動推新品、優惠給客人，把舊客叫回來買。</span></span></label>
+<label class="chip"><input type="checkbox" value="電子報" data-price="590" data-cycle="month"><span><span class="feat-top">電子報<small class="feat-price">+NT$590／月</small><small class="api-badge">需 API</small></span><span class="feat-desc">定期寄優惠與新品信，累積屬於自己的客人名单。</span></span></label>
+<label class="chip"><input type="checkbox" value="表單收集" data-price="990" data-cycle="once"><span><span class="feat-top">表單收集<small class="feat-price">+NT$990 起</small></span><span class="feat-desc">詢價、報名、問卷表單，資料自動整理成清單寄給你。</span></span></label>
+</div></div>
+<div class="feat-group"><h4>👥 會員與帳號</h4><div class="chips">
+<label class="chip"><input type="checkbox" value="會員系統" data-price="2990" data-cycle="once"><span><span class="feat-top">會員系統<small class="feat-price">+NT$2,990 起</small></span><span class="feat-desc">客人註冊帳號，看自己的訂單、點數與個人資料。</span></span></label>
+<label class="chip"><input type="checkbox" value="會員登入" data-price="1490" data-cycle="once"><span><span class="feat-top">會員登入<small class="feat-price">+NT$1,490 起</small></span><span class="feat-desc">帳號密碼登入，保護客人資料安全。</span></span></label>
+<label class="chip"><input type="checkbox" value="Google 登入" data-price="990" data-cycle="once"><span><span class="feat-top">Google 登入<small class="feat-price">+NT$990 起</small><small class="api-badge">需 API</small></span><span class="feat-desc">一鍵用 Google 帳號登入，客人不用記密碼，註冊率更高。</span></span></label>
+</div></div>
+<div class="feat-group"><h4>✍️ 內容與曝光</h4><div class="chips">
+<label class="chip"><input type="checkbox" value="部落格內容" data-price="1490" data-cycle="once"><span><span class="feat-top">部落格內容<small class="feat-price">+NT$1,490 起</small></span><span class="feat-desc">文章專區，自己發文做 SEO 與品牌內容。</span></span></label>
+<label class="chip"><input type="checkbox" value="SEO" data-price="1990" data-cycle="once"><span><span class="feat-top">SEO<small class="feat-price">+NT$1,990 起</small></span><span class="feat-desc">讓 Google 搜得到你：標題、描述、速度與結構優化。</span></span></label>
+<label class="chip"><input type="checkbox" value="圖片影片展示" data-price="990" data-cycle="once"><span><span class="feat-top">圖片影片展示<small class="feat-price">+NT$990 起</small></span><span class="feat-desc">作品、菜單、環境照片影片牆，提升客人信任感。</span></span></label>
+<label class="chip"><input type="checkbox" value="評價留言" data-price="990" data-cycle="once"><span><span class="feat-top">評價留言<small class="feat-price">+NT$990 起</small></span><span class="feat-desc">客人留評價，好評自動展示，幫你招客。</span></span></label>
+<label class="chip"><input type="checkbox" value="站內搜尋" data-price="1490" data-cycle="once"><span><span class="feat-top">站內搜尋<small class="feat-price">+NT$1,490 起</small></span><span class="feat-desc">搜尋商品與文章，客人快速找到要的東西。</span></span></label>
+<label class="chip"><input type="checkbox" value="線上課程" data-price="7990" data-cycle="once"><span><span class="feat-top">線上課程<small class="feat-price">+NT$7,990 起</small></span><span class="feat-desc">課程上架、影片觀看、學員管理，賣課收費一次搞定。</span></span></label>
+<label class="chip"><input type="checkbox" value="檔案上傳" data-price="1490" data-cycle="once"><span><span class="feat-top">檔案上傳<small class="feat-price">+NT$1,490 起</small></span><span class="feat-desc">客人上傳照片文件，報價、客製需求一次收齊。</span></span></label>
+</div></div>
+<div class="feat-group"><h4>🔗 社群串接</h4><div class="chips">
+<label class="chip"><input type="checkbox" value="社群串接：LINE" data-price="1990" data-cycle="once"><span><span class="feat-top">社群串接：LINE<small class="feat-price">+NT$1,990 起</small><small class="api-badge">需 API</small></span><span class="feat-desc">串 LINE 官方帳號，訊息、訂單通知直接進 LINE。</span></span></label>
+<label class="chip"><input type="checkbox" value="社群串接：Facebook" data-price="1490" data-cycle="once"><span><span class="feat-top">社群串接：Facebook<small class="feat-price">+NT$1,490 起</small><small class="api-badge">需 API</small></span><span class="feat-desc">串粉專，訊息與貼文同步管理，不漏詢問。</span></span></label>
+<label class="chip"><input type="checkbox" value="社群串接：Instagram" data-price="1490" data-cycle="once"><span><span class="feat-top">社群串接：Instagram<small class="feat-price">+NT$1,490 起</small><small class="api-badge">需 API</small></span><span class="feat-desc">IG 私訊與貼文串接，詢價不漏接。</span></span></label>
+<label class="chip"><input type="checkbox" value="社群串接：Threads" data-price="1490" data-cycle="once"><span><span class="feat-top">社群串接：Threads<small class="feat-price">+NT$1,490 起</small><small class="api-badge">需 API</small></span><span class="feat-desc">Threads 留言私訊串接，問價的客人接得住。</span></span></label>
+<label class="chip"><input type="checkbox" value="社群串接：TikTok" data-price="1490" data-cycle="once"><span><span class="feat-top">社群串接：TikTok<small class="feat-price">+NT$1,490 起</small><small class="api-badge">需 API</small></span><span class="feat-desc">TikTok 帳號串接，短影音流量導回你的店。</span></span></label>
+</div></div>
+<div class="feat-group"><h4>⚙️ 系統與管理</h4><div class="chips">
+<label class="chip"><input type="checkbox" value="多語言自動翻譯" data-price="590" data-cycle="month"><span><span class="feat-top">多語言自動翻譯<small class="feat-price">+NT$590／月</small><small class="api-badge">需 API</small></span><span class="feat-desc">中英日等語言自動翻譯，外國客人也看得懂、能下單。</span></span></label>
+<label class="chip"><input type="checkbox" value="地圖導航" data-price="990" data-cycle="once"><span><span class="feat-top">地圖導航<small class="feat-price">+NT$990 起</small><small class="api-badge">需 API</small></span><span class="feat-desc">嵌入 Google 地圖，客人一鍵導航到你的店。</span></span></label>
+<label class="chip"><input type="checkbox" value="數據報表" data-price="590" data-cycle="month"><span><span class="feat-top">數據報表<small class="feat-price">+NT$590／月</small></span><span class="feat-desc">營收、訂單、熱門商品圖表，看懂生意狀況。</span></span></label>
+<label class="chip"><input type="checkbox" value="後台管理" data-price="3990" data-cycle="once"><span><span class="feat-top">後台管理<small class="feat-price">+NT$3,990 起</small></span><span class="feat-desc">一個後台管訂單、商品、客人，自己操作不求人。</span></span></label>
+<label class="chip"><input type="checkbox" value="手機版 APP" data-price="14990" data-cycle="once"><span><span class="feat-top">手機版 APP<small class="feat-price">+NT$14,990 起</small></span><span class="feat-desc">iOS／Android App 上架，客人手機桌面點開就用。</span></span></label>
+<label class="chip"><input type="checkbox" value="PWA（免安裝 App）" data-price="7990" data-cycle="once"><span><span class="feat-top">PWA（免安裝 App）<small class="feat-price">+NT$7,990 起</small></span><span class="feat-desc">免上架免安裝，網站加到手機桌面，像 App 一樣用。</span></span></label>
+</div></div>
+<div class="other-feature">
+<label class="f" for="otherFeature">其他功能 <span class="f-opt">（上面沒列到的寫這裡，價格確認需求後一起報）</span></label>
+<input type="text" id="otherFeature" placeholder="例：想加外送員定位／想串我的 POS 系統…">
+</div>
+<div class="api-box">
+<h4>🔌 標「需 API」的功能，費用怎麼算？</h4>
+<ul>
+<li><b>我們收的是建置與服務費，API 用量費由服務商按用量收，我們不加價、實報實銷。</b>API 帳號用你自己的，我們協助申請與設定，帳號和資料都歸你，以後換人維護也不會被綁住。</li>
+<li><b>AI 客服／自動翻譯／線上聊天 AI：</b>有免費額度可用（例如 OpenRouter、NVIDIA 等免費模型），一般小店每月約 <b>NT$0–600</b>；客人量大、對話多才會增加，可以先設用量上限，不會突然爆帳單。</li>
+<li><b>線上付款：</b>金流商（信用卡、LINE Pay 等）抽成約 <b>2–3%</b>（依你選的方案），有成交才收，沒訂單不收錢。</li>
+<li><b>LINE 推播／簡訊／電子報：</b>按則／封計費；LINE 官方帳號每月有免費額度，超過才付費，一般小店花費很低。</li>
+<li><b>地圖／Google 登入／社群串接／物流：</b>多半在免費額度內，一般小店通常是 <b>NT$0</b>，用量真的很大才會產生費用。</li>
+<li>所有 API 費用都可以<b>先估給你看、先設上限</b>，你點頭才開通，不會有意外的帳單。</li>
+</ul>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span class="legend-no">3</span>選方案：包月還是買斷？ <span class="f-opt">（選填，不確定就選最後一個）</span></legend>
+<p class="hint">兩種付法都可以，先看哪種適合你，選了會一起算進預估總價。</p>
+<div class="compare">
+<div class="compare-box monthly"><h4>📅 包月</h4><p><b>前期不用一大筆</b>，網站、AI 客服、主機與維護更新都包在月費裡，主機不用另外付（API 用量另計，見上方說明）；<b>停繳就停站</b>。先 <b>14 天免費試用</b>，有效果再付錢，適合想先跑起來、先試水溫的店。</p></div>
+<div class="compare-box buyout"><h4>🔑 買斷</h4><p><b>一次付清，東西就是你的</b>，含完整交付（全功能方案含原始碼）。長期用下來比包月划算；主機由你自己買（約 NT$150–400／月），我們協助部署、交鑰匙，後續維護可加購 <b>NT$990／月</b>，也可以自己接手。API 用量一樣用你自己的帳號、實報實銷。</p></div>
+</div>
+
+<div class="host-box">
+<h4>🏠 主機與域名費用細則</h4>
+<p class="host-sub">先講清楚，之後不吵架：域名永遠是你的，主機看你選包月還是買斷。</p>
+<dl style="margin:0">
+<div class="host-row"><dt>🌐 域名（所有方案）<small>約 NT$400–600／年</small></dt><dd><b>客人自己買、掛客人名字</b>，費用依後綴與註冊商而定，<b>不含在包月／買斷價格裡</b>。不會買沒關係，我們可以<b>協助購買並轉交到你名下</b>——域名是你的門牌，永遠歸你，不會被我們綁住。</dd></div>
+<div class="host-row"><dt>📅 包月方案的主機<small>含在月費內</small></dt><dd><b>主機含在月費裡，不用另外付</b>，維護與更新也一起包了，你只要付月費（API 用量另計）。相對地，<span class="host-stop">停繳就停站</span>——網站與 AI 客服會停止運作。</dd></div>
+<div class="host-row"><dt>🔑 買斷方案的主機<small>約 NT$150–400／月</small></dt><dd><b>客人自己買、帳號掛客人名字</b>，費用依規格與主機商而定，由你直接付給主機商。我們<b>協助選購、部署上線、交鑰匙</b>，網站完整交到你手上。後續維護 <b>NT$990／月可選</b>（含更新與小修改，不含主機費）；不買維護，也可以自己接手管理。</dd></div>
+</dl>
+</div>
+
+<h4 class="plan-head">📅 包月方案 <small>全部可先 14 天免費試用，有用再付錢</small></h4>
+<div class="plans" id="monthlyPlans">
+<label class="pick plan"><input type="radio" name="plan" value="基礎包月 NT$1,990／月（AI 客服＋基本網站）" data-price="1990" data-cycle="month">
+<span class="pick-box plan-box monthly"><span class="plan-top"><span class="plan-name">基礎包月</span><span class="plan-badge">14 天免費試用</span></span><span class="plan-amt">NT$1,990<small>／月</small></span><span class="plan-list">✓ AI 客服 24 小時自動回覆、接單<br>✓ 基本網站：店家介紹、菜單、聯絡方式、地圖<br>✓ 主機、維護與更新都包了<br>✓ 每月小修改 1 次（改價格、換照片等）<br>✓ 適合：先讓半夜不漏客人</span><span class="plan-check">✓ 已選這個方案</span></span></label>
+<label class="pick plan"><input type="radio" name="plan" value="成長包月 NT$3,990／月（AI 客服＋網站＋內容）" data-price="3990" data-cycle="month">
+<span class="pick-box plan-box monthly"><span class="plan-top"><span class="plan-name">成長包月</span><span class="plan-badge">推薦</span></span><span class="plan-amt">NT$3,990<small>／月</small></span><span class="plan-list">✓ AI 客服自動回覆、接單、訂位<br>✓ 完整網站：線上接單／預約、商品展示<br>✓ 每月內容貼文 4 篇，幫你曝光招客<br>✓ 社群串接 1 個（LINE／FB／IG 擇一）<br>✓ 主機維護全包，每月修改 2 次<br>✓ 每月數據小報：訂單與熱門商品</span><span class="plan-check">✓ 已選這個方案</span></span></label>
+<label class="pick plan"><input type="radio" name="plan" value="全包包月 NT$5,990–9,990／月（網站＋AI 客服＋內容全包）" data-price="5990" data-cycle="month">
+<span class="pick-box plan-box monthly"><span class="plan-top"><span class="plan-name">全包包月</span><span class="plan-badge">14 天免費試用</span></span><span class="plan-amt">NT$5,990–9,990<small>／月</small></span><span class="plan-list">✓ 網站＋AI 客服＋內容全部包辦<br>✓ 多功能整合：付款、會員、社群多串接<br>✓ 每月內容貼文 8 篇以上<br>✓ 優先支援，問題先處理你的<br>✓ 主機、維護、更新全包<br>✓ 適合：你只負責做生意，其他交給我</span><span class="plan-check">✓ 已選這個方案</span></span></label>
+</div>
+
+<h4 class="plan-head buyout-head">🔑 買斷方案 <small>一次付清，完整交付；後續維護 NT$990／月可選</small></h4>
+<div class="plans" id="buyoutPlans">
+<label class="pick plan"><input type="radio" name="plan" value="基本網站買斷 NT$14,990 起" data-price="14990" data-cycle="once">
+<span class="pick-box plan-box buyout"><span class="plan-top"><span class="plan-name">基本網站買斷</span></span><span class="plan-amt">NT$14,990<small> 起／一次付清</small></span><span class="plan-list">✓ 店家官網 5–8 頁：介紹、菜單、訂位、聯絡<br>✓ 手機版自動適應，客人手機看也漂亮<br>✓ 地圖導航、社群連結都幫你放好<br>✓ 完整交付，網站歸你<br>✓ 上線教學，教你自己改基本內容<br>✓ 後續維護 NT$990／月可選</span><span class="plan-check">✓ 已選這個方案</span></span></label>
+<label class="pick plan"><input type="radio" name="plan" value="網站＋AI 客服買斷 NT$24,990 起" data-price="24990" data-cycle="once">
+<span class="pick-box plan-box buyout"><span class="plan-top"><span class="plan-name">網站＋AI 客服買斷</span></span><span class="plan-amt">NT$24,990<small> 起／一次付清</small></span><span class="plan-list">✓ 完整網站＋AI 客服 24 小時接單<br>✓ 線上接單／預約訂位功能<br>✓ 後台管理：看訂單、改商品<br>✓ 完整交付，系統歸你<br>✓ 上線教學＋操作說明<br>✓ 後續維護 NT$990／月可選</span><span class="plan-check">✓ 已選這個方案</span></span></label>
+<label class="pick plan"><input type="radio" name="plan" value="全功能買斷 NT$49,990 起（含原始碼／完整交付）" data-price="49990" data-cycle="once">
+<span class="pick-box plan-box buyout"><span class="plan-top"><span class="plan-name">全功能買斷</span><span class="plan-badge">含原始碼</span></span><span class="plan-amt">NT$49,990<small> 起／一次付清</small></span><span class="plan-list">✓ 網站＋AI 客服＋付款／會員／社群整合<br>✓ 後台管理＋數據報表<br>✓ 含原始碼、完整交付，不被綁住<br>✓ 上線教學＋操作說明<br>✓ 後續維護 NT$990／月可選</span><span class="plan-check">✓ 已選這個方案</span></span></label>
+<label class="pick plan wide"><input type="radio" name="plan" value="還沒決定，請幫我建議（包月／買斷）" data-price="0" data-cycle="once">
+<span class="pick-box plan-box"><span class="plan-top"><span class="plan-name">🤔 還沒決定，請幫我建議</span></span><span class="plan-list">把你的需求填好就好，我看完會建議你包月還是買斷比較划算，再一起報價。</span><span class="plan-check">✓ 已選這個方案</span></span></label>
+</div>
+<p class="plan-note">包月方案都可先 <b>14 天免費試用</b>，主機含在月費內、<b>停繳停站</b>；買斷是一次付清、完整交付，主機自購約 <b>NT$150–400／月</b>（我們協助部署交鑰匙），後續維護 <b>NT$990／月</b>可選。域名兩種方案都是客人自購、掛客人名字，約 <b>NT$400–600／年</b>，我們可協助購買轉交。上面勾的功能如果已包含在你選的方案裡，確認需求時會扣掉、不重複收費。標「需 API」的功能，用量費由服務商按用量收、我們不加價，一般小店每月約 NT$0–600（付款金流抽成約 2–3% 另計），詳見上方 API 費用說明。</p>
+<div class="plan-estimate" aria-live="polite">
+<div class="estimate-main"><span>目前預估總計（方案＋加購功能）</span><span id="planEstimateText">選方案或勾功能，這裡即時幫你算</span></div>
+<div class="estimate-note">參考價（台幣），不含 API 用量費（實報實銷、我們不加價），也不含域名費（自購約 NT$400–600／年、掛你的名字，可協助購買轉交）；包月主機已含在月費內，買斷主機自購約 NT$150–400／月另計。最終報價以需求確認為準，不會亂喊價。</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend><span class="legend-no">4</span>時間與預算</legend>
+<label class="f" for="ref">現有網站／參考範例 <span class="f-opt">（選填，有喜歡的樣子貼給我）</span></label>
+<input type="url" id="ref" inputmode="url" placeholder="例：https://… 或「像某某店那種」">
+
+<label class="f">希望什麼時候上線？</label>
+<div class="chips" id="launch">
+<label class="chip"><input type="radio" name="launch" value="越快越好"><span>🔥 越快越好</span></label>
+<label class="chip"><input type="radio" name="launch" value="2 週內"><span>2 週內</span></label>
+<label class="chip"><input type="radio" name="launch" value="1 個月內"><span>1 個月內</span></label>
+<label class="chip"><input type="radio" name="launch" value="不急，先聊聊"><span>不急，先聊聊</span></label>
+</div>
+
+<label class="f">預算大概多少？ <span class="f-opt">（給個範圍，我好配方案）</span></label>
+<div class="chips" id="budget">
+<label class="chip"><input type="radio" name="budget" value="先免費試用 14 天看看"><span>先免費試用看看</span></label>
+<label class="chip"><input type="radio" name="budget" value="NT$3,000／月以下"><span>NT$3,000／月以下</span></label>
+<label class="chip"><input type="radio" name="budget" value="NT$3,000–6,000／月"><span>NT$3,000–6,000／月</span></label>
+<label class="chip"><input type="radio" name="budget" value="NT$6,000–10,000／月"><span>NT$6,000–10,000／月</span></label>
+<label class="chip"><input type="radio" name="budget" value="NT$10,000／月以上"><span>NT$10,000／月以上</span></label>
+<label class="chip"><input type="radio" name="budget" value="還沒概念，請給建議"><span>還沒概念，請給建議</span></label>
+</div>
+
+<label class="f" for="notes">補充說明 <span class="f-opt">（選填，想到什麼寫什麼）</span></label>
+<textarea id="notes" placeholder="例：我開餐廳，半夜常有人私訊問訂位，早上才回客人就跑了…"></textarea>
+
+<label class="pick trial-check"><input type="checkbox" id="trial">
+<span class="pick-box trial-check-box"><span class="pick-ic">🎁</span><span><span class="pick-t">我想先申請 14 天免費試用</span><span class="pick-d">先跑兩週看效果，有用再付錢</span></span></span></label>
+</fieldset>
+
+<button type="submit" class="submit" id="submitBtn">直接送出詢價 →</button>
+<p class="submit-note">免費詢問，不用先付錢。按送出就直接寄到我信箱，你什麼都不用再做。</p>
+</form>
+
+<section class="result" id="result" aria-live="polite">
+<h3 id="resultTitle">✅ 已送出，我們晚點給你報價</h3>
+<p class="result-steps" id="resultSteps">需求已經寄到我信箱了，我看完會用你留的聯絡方式回你方案和價格。你不用再複製、不用再貼任何東西。</p>
+<div class="summary" id="summary" tabindex="0"></div>
+<div class="result-btns" id="fallbackBtns" style="display:none">
+<button type="button" class="copy-btn" id="copyBtn">📋 複製需求摘要</button>
+<a class="threads-btn" href="https://www.threads.com/@tomla192016" target="_blank" rel="noopener">前往 Threads 貼上 →</a>
+</div>
+<button type="button" class="copy-link" id="copyLink">想留一份備份？複製需求摘要</button>
+</section>
+</main>
+
+<footer>
+<b>OpenHours AI</b> — 你睡覺時，店還開著。<br>
+網站 · APP · 小工具 · AI 客服接單，資深程式設計師親自做。
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ============================================================
+   ★ 設定：把下面換成老闆的收件信箱，詢價就會直接寄到那裡。
+   第一次送出時 FormSubmit 會寄一封啟用信到該信箱，
+   點信裡的連結啟用後，之後的詢價就會自動進信箱。
+   ============================================================ */
+var OWNER_EMAIL = "laichanming2013@gmail.com";
+/* --- animated night demo --- */
+var msgs = document.getElementById("chat").querySelectorAll(".msg");
+var typing = document.getElementById("typing");
+var ticket = document.getElementById("ticket");
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function showAll(){
+msgs.forEach(function(m){ m.classList.add("show");});
+typing.classList.remove("show");
+ticket.classList.add("show");
+}
+if (reduced) { showAll();}
+else {
+var seq = [
+[500, function(){ msgs[0].classList.add("show");}],
+[1500, function(){ typing.classList.add("show");}],
+[2400, function(){ typing.classList.remove("show"); msgs[1].classList.add("show");}],
+[3800, function(){ msgs[2].classList.add("show");}],
+[4700, function(){ typing.classList.add("show");}],
+[5500, function(){ typing.classList.remove("show"); msgs[3].classList.add("show"); ticket.classList.add("show");}],
+[9500, function(){
+msgs.forEach(function(m){ m.classList.remove("show");});
+ticket.classList.remove("show");
+}]
+];
+function run(){
+seq.forEach(function(step){ setTimeout(step[1], step[0]);});
+setTimeout(run, 10300);
+}
+run();
+}
+
+/* --- price highlight follows project type --- */
+var priceAi = document.getElementById("price-ai");
+var priceCombo = document.getElementById("price-combo");
+document.querySelectorAll('input[name="type"]').forEach(function(r){
+r.addEventListener("change", function(){
+priceAi.classList.toggle("hot", r.value === "AI 客服接單");
+priceCombo.classList.toggle("hot", r.value.indexOf("全套") > -1);
+document.getElementById("err-type").classList.remove("show");
+});
+});
+
+/* --- build summary --- */
+function val(id){ return document.getElementById(id).value.trim();}
+function picked(name){
+var el = document.querySelector('input[name="' + name + '"]:checked');
+return el? el.value: "";
+}
+function markErr(inputId, errId, bad){
+document.getElementById(inputId).classList.toggle("err", bad);
+document.getElementById(errId).classList.toggle("show", bad);
+return bad;
+}
+["name","contact"].forEach(function(id){
+document.getElementById(id).addEventListener("input", function(){
+markErr(id, "err-" + id, false);
+});
+});
+
+var summaryEl = document.getElementById("summary");
+var resultEl = document.getElementById("result");
+var copyBtn = document.getElementById("copyBtn");
+var copyLink = document.getElementById("copyLink");
+var submitBtn = document.getElementById("submitBtn");
+var featCount = document.getElementById("featCount");
+
+var estimateText = document.getElementById("estimateText");
+function priceLabel(c){
+var price = Number(c.getAttribute("data-price")) || 0;
+return c.getAttribute("data-cycle") === "month"
+? "+NT$" + price.toLocaleString("en-US") + "／月"
+: "+NT$" + price.toLocaleString("en-US") + " 起";
+}
+function featureTotals(){
+var once = 0, month = 0, n = 0;
+document.querySelectorAll('.feat-group input:checked').forEach(function(c){
+var price = Number(c.getAttribute("data-price")) || 0;
+n++;
+if (c.getAttribute("data-cycle") === "month") month += price; else once += price;
+});
+return {once: once, month: month, n: n};
+}
+function totalsText(t){
+var parts = [];
+if (t.once) parts.push("一次性 <b>NT$" + t.once.toLocaleString("en-US") + " 起</b>");
+if (t.month) parts.push("每月 <b>NT$" + t.month.toLocaleString("en-US") + " 起</b>");
+return parts.join(" ＋ ");
+}
+function totalsPlain(t){
+var parts = [];
+if (t.once) parts.push("一次性 NT$" + t.once.toLocaleString("en-US") + " 起");
+if (t.month) parts.push("每月 NT$" + t.month.toLocaleString("en-US") + " 起");
+return parts.join("＋");
+}
+function selectedPlanEl(){
+return document.querySelector('input[name="plan"]:checked');
+}
+function combinedTotals(){
+var t = featureTotals();
+var plan = selectedPlanEl();
+var planPrice = plan ? (Number(plan.getAttribute("data-price")) || 0) : 0;
+if (planPrice) {
+if (plan.getAttribute("data-cycle") === "month") t.month += planPrice; else t.once += planPrice;
+}
+return t;
+}
+var planEstimateText = document.getElementById("planEstimateText");
+function updateEstimate(){
+var t = featureTotals();
+featCount.textContent = "已選 " + t.n + " 項";
+var combined = combinedTotals();
+var hasAny = combined.once || combined.month;
+var text = hasAny ? totalsText(combined) : "選方案或勾功能，這裡即時幫你算";
+estimateText.innerHTML = text;
+planEstimateText.innerHTML = text;
+}
+document.querySelectorAll('.feat-group input[type="checkbox"]').forEach(function(c){
+c.addEventListener("change", updateEstimate);
+});
+document.querySelectorAll('input[name="plan"]').forEach(function(r){
+r.addEventListener("change", updateEstimate);
+});
+updateEstimate();
+
+function showResult(ok){
+document.getElementById("resultTitle").textContent = ok
+? "✅ 已送出，我們晚點給你報價"
+: "⚠️ 送出沒成功，麻煩你手動傳一下";
+document.getElementById("resultSteps").innerHTML = ok
+? "需求已經寄到我信箱了，我看完會用你留的聯絡方式回你方案和價格。你不用再複製、不用再貼任何東西。"
+: "網路或信箱暫時出問題。請按「複製需求摘要」，貼到 Threads 私訊給我，一樣會收到、晚點給你報價。";
+document.getElementById("fallbackBtns").style.display = ok ? "none" : "grid";
+copyLink.style.display = ok ? "inline-block" : "none";
+resultEl.classList.add("show");
+resultEl.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+}
+
+document.getElementById("form").addEventListener("submit", function(e){
+e.preventDefault();
+var name = val("name"), contact = val("contact"), type = picked("type");
+var badName = markErr("name", "err-name", !name);
+var badContact = markErr("contact", "err-contact", !contact);
+var badType = !type;
+document.getElementById("err-type").classList.toggle("show", badType);
+if (badName || badContact || badType) {
+var first = badName ? "name" : (badContact ? "contact" : "types");
+document.getElementById(first).scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "center"});
+if (first !== "types") document.getElementById(first).focus({preventScroll:true});
+return;
+}
+var features = [];
+document.querySelectorAll('.feat-group input:checked').forEach(function(c){
+features.push(c.value + "（" + priceLabel(c) + "）");
+});
+var totals = featureTotals();
+
+var lines = ["免費詢價｜OpenHours AI"];
+lines.push("稱呼／店名：" + name);
+lines.push("聯絡方式：" + contact);
+lines.push("想做的項目：" + type);
+if (val("audience")) lines.push("給誰使用：" + val("audience"));
+if (features.length) {
+lines.push("需要的功能（" + features.length + " 項）：" + features.join("、"));
+lines.push("已選功能預估總價：" + totalsPlain(totals) + "（最終報價以需求確認為準，14 天免費試用）");
+}
+var planVal = picked("plan");
+var combined = combinedTotals();
+if (planVal) {
+lines.push("選擇方案：" + planVal);
+lines.push("主機與域名細則：域名客人自購、掛客人名字，約 NT$400–600／年（可協助購買轉交）；包月主機含在月費內、停繳停站；買斷主機客人自購約 NT$150–400／月（協助部署交鑰匙），維護 NT$990／月可選");
+}
+if (combined.once || combined.month) lines.push("預估總計（方案＋加購功能）：" + totalsPlain(combined) + "（已含在方案內的功能不重複收費，最終報價以需求確認為準）");
+if (val("otherFeature")) lines.push("其他功能：" + val("otherFeature"));
+if (val("ref")) lines.push("現有網站／參考範例：" + val("ref"));
+if (picked("launch")) lines.push("希望上線時間：" + picked("launch"));
+if (picked("budget")) lines.push("預算範圍：" + picked("budget"));
+if (val("notes")) lines.push("補充說明：" + val("notes"));
+if (document.getElementById("trial").checked) lines.push("我想先申請 14 天免費試用：是");
+lines.push("請晚點給我方案和報價，謝謝！");
+var summary = lines.join("\n");
+summaryEl.textContent = summary;
+copyBtn.textContent = "📋 複製需求摘要";
+copyBtn.classList.remove("done");
+copyLink.textContent = "想留一份備份？複製需求摘要";
+
+if (!OWNER_EMAIL || OWNER_EMAIL.indexOf("YOUR_EMAIL") > -1) { showResult(false); return; }
+
+submitBtn.disabled = true;
+submitBtn.textContent = "送出中…";
+fetch("https://formsubmit.co/ajax/" + encodeURIComponent(OWNER_EMAIL), {
+method: "POST",
+headers: {"Content-Type": "application/json", "Accept": "application/json"},
+body: JSON.stringify({
+_subject: "免費詢價｜" + name + "｜" + type,
+_template: "table",
+"稱呼／店名": name,
+"聯絡方式": contact,
+"想做的項目": type,
+"給誰使用": val("audience"),
+"需要的功能": features.join("、"),
+"已選功能預估總價": features.length ? totalsPlain(totals) + "（最終報價以需求確認為準，14 天免費試用）" : "",
+"選擇方案": planVal,
+"預估總計（方案＋加購功能）": (combined.once || combined.month) ? totalsPlain(combined) + "（已含在方案內的功能不重複收費，最終報價以需求確認為準）" : "",
+"其他功能": val("otherFeature"),
+"現有網站／參考範例": val("ref"),
+"希望上線時間": picked("launch"),
+"預算範圍": picked("budget"),
+"補充說明": val("notes"),
+"申請14天免費試用": document.getElementById("trial").checked ? "是" : "否",
+"需求摘要": summary
+})
+}).then(function(r){
+if (!r.ok) throw new Error("send failed");
+return r.json();
+}).then(function(){
+showResult(true);
+}).catch(function(){
+showResult(false);
+}).then(function(){
+submitBtn.disabled = false;
+submitBtn.textContent = "直接送出詢價 →";
+});
+});
+
+function doCopy(btn){
+var text = summaryEl.textContent;
+function done(){
+btn.textContent = btn === copyLink ? "✓ 已複製" : "✓ 已複製，去 Threads 貼上吧";
+btn.classList.add("done");
+}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy"); done();}
+catch (err) {
+var range = document.createRange();
+range.selectNodeContents(summaryEl);
+var sel = window.getSelection();
+sel.removeAllRanges(); sel.addRange(range);
+btn.textContent = "已全選，請長按複製";
+}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, fallback);
+} else { fallback();}
+}
+copyBtn.addEventListener("click", function(){ doCopy(copyBtn); });
+copyLink.addEventListener("click", function(){ doCopy(copyLink); });
+})();
+</script>
+</body>
+</html>
