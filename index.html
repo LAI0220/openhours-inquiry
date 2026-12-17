@@ -1117,7 +1117,7 @@ var CHAT_API_URL = "https://openhours-chat.htw-35fba8e3.workers.dev/chat";
 /* 預覽 mock 模式：預覽檔會先設 window.OH_CHAT_MOCK = true，正式頁面不用管 */
 var MOCK = !!window.OH_CHAT_MOCK;
 
-var isZh = /^zh/i.test(document.documentElement.lang || "zh");
+var isZh = true; /* 中文頁固定中文 */
 var T = isZh ? {
  btn:"即時問 AI", title:"OpenHours AI 詢價助理",
  sub:'老闆在忙也沒關係 · <span class="oh-on">AI 在線中，秒回</span>',
