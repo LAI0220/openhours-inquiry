@@ -488,6 +488,13 @@ font-size:20px;cursor:pointer;flex:none}
 .oh-typing i{width:8px;height:8px;border-radius:50%;background:#7de8c3;animation:ohBlink 1s infinite}
 .oh-typing i:nth-child(2){animation-delay:.18s}.oh-typing i:nth-child(3){animation-delay:.36s}
 @keyframes ohBlink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+#oh-human-card{display:flex;align-items:center;gap:12px;margin:10px 14px 2px;padding:12px 14px;width:calc(100% - 28px);font:inherit;text-align:left;cursor:pointer;color:#0a1128;background:linear-gradient(120deg,#ffd166,#ffb454);border:0;border-radius:16px;box-shadow:0 8px 22px rgba(255,150,60,.35)}
+#oh-human-card:active{transform:scale(.99)}
+#oh-human-card .oh-h-ico{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+#oh-human-card .oh-h-ico svg{width:26px;height:26px}
+#oh-human-card b{display:block;font-size:17px;line-height:1.25}
+#oh-human-card span{display:block;font-size:13.5px;opacity:.82;font-weight:600}
+#oh-human-card .oh-h-go{margin-left:auto;font-size:22px;font-weight:900}
 #oh-chat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 14px 4px}
 #oh-chat-chips button{font:inherit;font-size:15px;font-weight:700;cursor:pointer;color:#ffb454;background:#111d42;
 border:1.5px solid #ffb45488;border-radius:999px;padding:9px 15px;min-height:44px}
@@ -522,6 +529,7 @@ color:#3a1e00;background:linear-gradient(120deg,#ffb454,#ff8a3d)}
     <button id="oh-chat-close" type="button" aria-label="Close">✕</button>
   </div>
   <div id="oh-chat-msgs" aria-live="polite"></div>
+  <button id="oh-human-card" type="button"><span class="oh-h-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8" fill="#ffd9b3" stroke="#26304d" stroke-width="2.6"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13" fill="#7dd3fc" stroke="#26304d" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 16a14 14 0 0 1 28 0" fill="none" stroke="#26304d" stroke-width="3" stroke-linecap="round"/><rect x="6" y="15" width="7" height="11" rx="3" fill="#ff7d9c" stroke="#26304d" stroke-width="2.4"/><rect x="35" y="15" width="7" height="11" rx="3" fill="#ff7d9c" stroke="#26304d" stroke-width="2.4"/><path d="M39 26v4a6 6 0 0 1-6 6h-4" fill="none" stroke="#26304d" stroke-width="2.6" stroke-linecap="round"/></svg></span><span><b>Talk to a human</b><span>The owner replies personally — tap to notify now</span></span><span class="oh-h-go">›</span></button>
   <div id="oh-chat-chips"></div>
   <form id="oh-chat-form">
     <button id="oh-chat-mic" type="button" aria-label="Voice input"><svg class="oh-ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g><rect x="19" y="5" width="10" height="21" rx="5" fill="#ff7d9c" stroke="#26304d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 21 a11 11 0 0 0 22 0 M24 32 v8 M16 43 h16" fill="none" stroke="#26304d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></button>
@@ -616,6 +624,7 @@ function showTyping(){
  var d=document.createElement("div"); d.className="oh-typing"; d.id="oh-typing";
  d.innerHTML="<i></i><i></i><i></i>"; msgsEl.appendChild(d); scrollDown(); return d;
 }
+document.getElementById("oh-human-card").addEventListener("click",function(){ handleSend(isZh?"我想找真人客服":"I want to talk to a human"); });
 T.chips.forEach(function(c){
  var b=document.createElement("button"); b.type="button"; b.textContent=c;
  b.addEventListener("click",function(){ handleSend(c); });
