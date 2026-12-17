@@ -1394,7 +1394,7 @@ function realStream(onDelta){
  return fetch(CHAT_API_URL,{
  method:"POST",
  headers:{"Content-Type":"application/json"},
- body:JSON.stringify({messages:history.slice(-20),lang:isZh?"zh":"en"})
+ body:JSON.stringify({messages:history.slice(-20),lang:isZh?"zh":"en",session:OH_SESSION})
  }).then(function(r){
  if(!r.ok||!r.body) throw new Error("bad response");
  var reader=r.body.getReader(), dec=new TextDecoder(), buf="", full="";
@@ -1418,6 +1418,16 @@ function realStream(onDelta){
  });
 }
 
+var OH_SESSION="";try{OH_SESSION=localStorage.getItem("oh-session")||"";if(!OH_SESSION){OH_SESSION=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));localStorage.setItem("oh-session",OH_SESSION);}}catch(e){OH_SESSION="s"+Math.random().toString(36).slice(2,12);}
+var ohLastPoll=0;
+function ohPoll(){
+ if(MOCK||!panel.classList.contains("oh-open")) return;
+ fetch(CHAT_API_URL.replace(/\/chat$/,"/poll")+"?session="+encodeURIComponent(OH_SESSION)+"&after="+ohLastPoll)
+ .then(function(r){return r.json();}).then(function(d){
+  (d.replies||[]).forEach(function(m){ ohLastPoll=Math.max(ohLastPoll,m.t); var b=addMsg("ai",""); b.innerHTML=""; var tag=document.createElement("b"); tag.textContent=isZh?"真人客服：":"Owner: "; b.appendChild(tag); b.appendChild(document.createTextNode(m.text)); history.push({role:"assistant",content:(isZh?"真人客服：":"Owner: ")+m.text}); speak(m.text); });
+ }).catch(function(){});
+}
+setInterval(ohPoll,5000);
 sendBtn.addEventListener("click",function(){ handleSend(); });
 input.addEventListener("keydown",function(e){
  if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); handleSend(); }
