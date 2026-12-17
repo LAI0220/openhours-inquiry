@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffb454"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#17b978"/><stop offset="1" stop-color="#0e9d8a"/></linearGradient></defs>
+<rect width="1200" height="630" fill="#0a1128"/>
+<circle cx="1050" cy="110" r="46" fill="none" stroke="#ffe3ae" stroke-width="26" stroke-dasharray="200 90" transform="rotate(-30 1050 110)"/>
+<circle cx="120" cy="90" r="3" fill="#fff"/><circle cx="300" cy="60" r="2.5" fill="#fff"/><circle cx="700" cy="80" r="3" fill="#fff"/><circle cx="900" cy="200" r="2.5" fill="#fff"/>
+<text x="90" y="150" font-family="sans-serif" font-size="34" font-weight="bold" fill="#cdd7ff">● OpenHours AI</text>
+<text x="88" y="290" font-family="sans-serif" font-size="96" font-weight="900" fill="#eef1ff">你睡覺時，</text>
+<text x="88" y="410" font-family="sans-serif" font-size="96" font-weight="900" fill="url(#a)">店還開著</text>
+<rect x="90" y="470" width="560" height="64" rx="32" fill="url(#g)"/>
+<text x="125" y="514" font-family="sans-serif" font-size="32" font-weight="bold" fill="#fff">AI 客服 24 小時接單 · 14 天免費試用</text>
+</svg>
