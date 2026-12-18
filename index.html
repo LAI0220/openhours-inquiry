@@ -1436,6 +1436,7 @@ function ohPoll(){
  }).catch(function(){});
 }
 setInterval(ohPoll,2000);
+try{var _es=new EventSource("https://ntfy.sh/oh-"+encodeURIComponent(OH_SESSION)+"/sse");_es.onmessage=function(ev){try{var d=JSON.parse(ev.data);if(d.event!=="message"||!d.message)return;var b=addMsg("ai","");b.innerHTML="";var tag=document.createElement("b");tag.textContent=isZh?"真人客服：":"Owner: ";b.appendChild(tag);b.appendChild(document.createTextNode(d.message));history.push({role:"assistant",content:(isZh?"真人客服：":"Owner: ")+d.message});ohLastPoll=Date.now()+120000;speak(d.message);}catch(e){}};}catch(e){}
 sendBtn.addEventListener("click",function(){ handleSend(); });
 input.addEventListener("keydown",function(e){
  if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); handleSend(); }
