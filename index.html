@@ -1426,7 +1426,7 @@ function realStream(onDelta){
  });
 }
 
-var OH_SESSION="";try{OH_SESSION=localStorage.getItem("oh-session")||"";if(!OH_SESSION){OH_SESSION=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));localStorage.setItem("oh-session",OH_SESSION);}}catch(e){OH_SESSION="s"+Math.random().toString(36).slice(2,12);}
+var OH_SESSION="";try{var _dk="oh-session-"+new Date().toISOString().slice(0,10);OH_SESSION=localStorage.getItem(_dk)||"";if(!OH_SESSION){OH_SESSION=(Date.now().toString(36)+Math.random().toString(36).slice(2,10));localStorage.setItem(_dk,OH_SESSION);}}catch(e){OH_SESSION="s"+Math.random().toString(36).slice(2,12);}
 var ohLastPoll=0;
 function ohPoll(){
  if(MOCK||!panel.classList.contains("oh-open")) return;
