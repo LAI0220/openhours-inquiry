@@ -300,6 +300,14 @@ background-image:radial-gradient(700px 320px at 90% -10%,#1d2f66 0%,transparent 
 .ohx-foot .ohx-box{background:#0a1128;border:1.5px solid #2a3a73;border-radius:24px;padding:26px 24px}
 .ohx-foot b{color:#eef1ff}
 .ohx-foot a{color:#ffb454;font-weight:700}
+.ohx-legal{display:flex;gap:14px;margin-top:18px;text-align:left}
+.ohx-legal details{flex:1 1 0;margin-top:0;border:1.5px solid #2a3a73;border-radius:16px;padding:14px 16px;background:#111d42cc}
+.ohx-legal summary{cursor:pointer;font-weight:800;font-size:16px;text-align:center;color:#ffb454;list-style:none}
+.ohx-legal summary::-webkit-details-marker{display:none}
+.ohx-legal summary::after{content:" ▸"}
+.ohx-legal details[open] summary::after{content:" ▾"}
+.ohx-legal p{font-size:14px;line-height:1.7;margin-top:10px}
+@media(max-width:760px){.ohx-legal{flex-direction:column}}
 .ohx-foot details{margin-top:12px;border-top:1px solid #22315f;padding-top:12px}
 .ohx-foot summary{cursor:pointer;font-weight:900;color:#eef1ff;font-size:16px}
 .ohx-foot details p{margin:8px 0 4px}
@@ -657,12 +665,12 @@ body>.wrap,body>.ohx-wrap,body>footer,body>section.hero,body>section.final{posit
 <p>聯絡方式：即時 AI 對話（右下角按鈕）· <a href="#form">免費詢價表單</a> · 社群私訊都可以。<br>AI 即時回覆，人工確認報價於工作時間回覆。</p>
 <p>社群：<a href="https://x.com/chanming0220" target="_blank" rel="noopener">X @chanming0220</a> ·
 <a href="https://www.threads.com/@tomla192016" target="_blank" rel="noopener">Threads @tomla192016</a></p>
-<details><summary>隱私政策</summary>
+<div class="ohx-legal"><details><summary>隱私政策</summary>
 <p>我們收集的資料：你填表單或聊天時提供的稱呼／店名、聯絡方式與需求內容。用途：回覆報價、建置與運作你訂購的網站與 AI 客服。我們不出售你的資料、不拿去做其他生意。想查詢或刪除你的資料，透過上方社群或表單聯絡我們即可。</p></details>
 <details><summary>服務條款</summary>
 <p>14 天免費試用：子域名先開通，到期前寄提醒信，付費自動延長，沒付費自動暫停、資料保留 30 天。包月含主機與維護，停繳停站；買斷一次付清、完整交付，主機與域名由客人自購掛客人名字。API 用量另計實報實銷。最終報價以需求確認後雙方同意的報價單為準，付款方式以報價單約定為準。</p></details>
 <details><summary>免責聲明</summary>
-<p>本頁 AI 助理的回覆僅供參考，價格與方案以人工確認的報價單為準。示範內容為功能展示，實際成果依你的店家資料與需求而定。</p></details>
+<p>本頁 AI 助理的回覆僅供參考，價格與方案以人工確認的報價單為準。示範內容為功能展示，實際成果依你的店家資料與需求而定。</p></details></div>
 <p style="margin-top:16px">© 2026 OpenHours AI. All rights reserved.</p>
 </div></footer>
 <button id="ohx-top" type="button" aria-label="回到頂部">↑</button>

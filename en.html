@@ -99,6 +99,14 @@ background-image:radial-gradient(700px 320px at 90% -10%,#1d2f66 0%,transparent 
 .ohx-foot .ohx-box{background:#0a1128;border:1.5px solid #2a3a73;border-radius:24px;padding:26px 24px}
 .ohx-foot b{color:#eef1ff}
 .ohx-foot a{color:#ffb454;font-weight:700}
+.ohx-legal{display:flex;gap:14px;margin-top:18px;text-align:left}
+.ohx-legal details{flex:1 1 0;margin-top:0;border:1.5px solid #2a3a73;border-radius:16px;padding:14px 16px;background:#111d42cc}
+.ohx-legal summary{cursor:pointer;font-weight:800;font-size:16px;text-align:center;color:#ffb454;list-style:none}
+.ohx-legal summary::-webkit-details-marker{display:none}
+.ohx-legal summary::after{content:" ▸"}
+.ohx-legal details[open] summary::after{content:" ▾"}
+.ohx-legal p{font-size:14px;line-height:1.7;margin-top:10px}
+@media(max-width:760px){.ohx-legal{flex-direction:column}}
 .ohx-foot details{margin-top:12px;border-top:1px solid #22315f;padding-top:12px}
 .ohx-foot summary{cursor:pointer;font-weight:900;color:#eef1ff;font-size:16px}
 .ohx-foot details p{margin:8px 0 4px}
@@ -323,7 +331,7 @@ Services: websites · apps · small tools · AI customer service · content &amp
 <details><summary>Terms of service</summary>
 <p>14-day free trial on a subdomain; pay to continue, otherwise it pauses automatically with data kept for 30 days. Monthly plans include hosting and maintenance and pause when payment stops; buyout is one-time with full handover, hosting and domain in your own name. API usage is billed at cost. The final quote and payment method are as agreed in the confirmed quote.</p></details>
 <details><summary>Disclaimer</summary>
-<p>AI assistant replies on this page are for reference only; prices and plans are final only in a human-confirmed quote. Demos show functionality; results depend on your shop data and needs.</p></details>
+<p>AI assistant replies on this page are for reference only; prices and plans are final only in a human-confirmed quote. Demos show functionality; results depend on your shop data and needs.</p></details></div>
 <p style="margin-top:16px">© 2026 OpenHours AI. All rights reserved.</p>
 </div></footer>
 <button id="ohx-top" type="button" aria-label="Back to top">↑</button>
