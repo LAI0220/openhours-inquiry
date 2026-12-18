@@ -855,7 +855,7 @@ function ohPoll(){
   (d.replies||[]).forEach(function(m){ ohLastPoll=Math.max(ohLastPoll,m.t); var b=addMsg("ai",""); b.innerHTML=""; var tag=document.createElement("b"); tag.textContent=isZh?"真人客服：":"Owner: "; b.appendChild(tag); b.appendChild(document.createTextNode(m.text)); history.push({role:"assistant",content:(isZh?"真人客服：":"Owner: ")+m.text}); speak(m.text); });
  }).catch(function(){});
 }
-setInterval(ohPoll,5000);
+setInterval(ohPoll,2000);
 sendBtn.addEventListener("click",function(){ handleSend(); });
 input.addEventListener("keydown",function(e){
  if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){ e.preventDefault(); handleSend(); }
